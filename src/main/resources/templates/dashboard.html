@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard | WorkSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #17243a;
+            color: white;
+            position: fixed;
+            inset: 0 auto 0 0;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 35px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #3978f6;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .brand h2 { font-size: 17px; }
+        .brand p { font-size: 11px; color: #9aa9bd; margin-top: 4px; }
+
+        .menu-title {
+            font-size: 10px;
+            color: #8494aa;
+            letter-spacing: 1.5px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #b8c4d5;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #2d4160;
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #5590ff;
+        }
+
+        .nav-link i { width: 19px; }
+
+        .main {
+            margin-left: 250px;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            color: #17243a;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8994a5;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .admin {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            border: 1px solid #edf0f5;
+            padding: 9px 14px;
+            border-radius: 12px;
+        }
+
+        .admin-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #eaf1ff;
+            color: #3978f6;
+            display: grid;
+            place-items: center;
+        }
+
+        .admin strong { font-size: 12px; }
+
+        .admin small {
+            display: block;
+            color: #8994a5;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(110deg, #244c91, #3978f6);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-card h2 {
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .welcome-card p {
+            font-size: 12px;
+            color: #e0eaff;
+            line-height: 1.7;
+        }
+
+        .welcome-card i {
+            font-size: 65px;
+            opacity: .22;
+            margin-right: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 21px;
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(30,50,80,.03);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-top p {
+            color: #8994a5;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+        }
+
+        .blue { background: #eaf1ff; color: #3978f6; }
+        .green { background: #e6f8ef; color: #20a66b; }
+        .orange { background: #fff2e5; color: #ed963c; }
+        .purple { background: #f1eaff; color: #8a5be8; }
+
+        .stat-card h2 {
+            font-size: 28px;
+            color: #17243a;
+            margin-top: 17px;
+        }
+
+        .stat-card small {
+            color: #a0a9b7;
+            font-size: 11px;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(30,50,80,.03);
+        }
+
+        .content-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .content-heading h2 {
+            font-size: 17px;
+            color: #17243a;
+        }
+
+        .content-heading p {
+            font-size: 11px;
+            color: #98a2b1;
+            margin-top: 6px;
+        }
+
+        .view-all {
+            color: #3978f6;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f7f9fc;
+            color: #8994a5;
+            font-size: 10px;
+            text-align: left;
+            padding: 14px;
+        }
+
+        td {
+            padding: 15px 14px;
+            font-size: 12px;
+            color: #526078;
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+        .employee-name {
+            color: #25334a;
+            font-weight: 600;
+        }
+
+        .department {
+            background: #eaf1ff;
+            color: #3978f6;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .view-btn {
+            color: #3978f6;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #8994a5;
+        }
+
+        @media(max-width: 1100px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 750px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .brand { padding: 0 4px 30px; }
+
+            .brand h2,
+            .brand p,
+            .menu-title,
+            .nav-link span {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 8px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 20px 14px;
+            }
+
+            .admin div:last-child { display: none; }
+            .welcome-card i { display: none; }
+        }
+
+        @media(max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card { padding: 14px; }
+            .topbar h1 { font-size: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+            <h2>WorkSphere</h2>
+            <p>HR Management System</p>
+        </div>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/" class="nav-link active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="/employees" class="nav-link">
+        <i class="fa-solid fa-users"></i>
+        <span>Employees</span>
+    </a>
+
+    <a href="/employees/new" class="nav-link">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Add Employee</span>
+    </a>
+
+    <p class="menu-title" style="margin-top:25px;">MANAGEMENT</p>
+
+    <a href="/departments" class="nav-link">
+        <i class="fa-solid fa-building"></i>
+        <span>Departments</span>
+    </a>
+
+    <a href="/attendance" class="nav-link">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Attendance</span>
+    </a>
+
+    <a href="/leaves" class="nav-link">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Leave Management</span>
+    </a>
+
+    <a href="/payroll" class="nav-link">
+        <i class="fa-solid fa-wallet"></i>
+        <span>Payroll</span>
+    </a>
+
+    <p class="menu-title" style="margin-top:25px;">OTHER</p>
+
+    <a href="/reports" class="nav-link">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Reports</span>
+    </a>
+
+    <!-- USER MANAGEMENT -->
+    <a href="/admin/users/new" class="nav-link">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>User Management</span>
+    </a>
+
+    <a href="/settings" class="nav-link">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>HR Dashboard</h1>
+            <p>Overview of your organization and workforce.</p>
+        </div>
+
+        <div class="admin">
+            <div class="admin-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- WELCOME -->
+    <section class="welcome-card">
+        <div>
+            <h2>Welcome to WorkSphere! 👋</h2>
+            <p>
+                Manage your workforce, track employee information
+                and monitor your organization from one place.
+            </p>
+        </div>
+
+        <i class="fa-solid fa-people-group"></i>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Total Employees</p>
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+            <h2 th:text="${totalEmployees}">0</h2>
+            <small>Employees in organization</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>IT Department</p>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+            </div>
+            <h2 th:text="${itEmployees}">0</h2>
+            <small>IT team members</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>HR Department</p>
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+            </div>
+            <h2 th:text="${hrEmployees}">0</h2>
+            <small>HR team members</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Finance Department</p>
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+            <h2 th:text="${financeEmployees}">0</h2>
+            <small>Finance team members</small>
+        </div>
+
+    </section>
+
+    <!-- RECENT EMPLOYEES -->
+    <section class="content-card">
+
+        <div class="content-heading">
+            <div>
+                <h2>Recent Employees</h2>
+                <p>Latest employee records in your organization.</p>
+            </div>
+
+            <a href="/employees" class="view-all">
+                View All <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>EMPLOYEE NAME</th>
+                    <th>EMAIL</th>
+                    <th>DEPARTMENT</th>
+                    <th>ACTION</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="employee : ${recentEmployees}">
+
+                    <td th:text="${employee.id}">1</td>
+
+                    <td class="employee-name"
+                        th:text="${employee.name}">Employee Name</td>
+
+                    <td th:text="${employee.email}">email@example.com</td>
+
+                    <td>
+                        <span class="department"
+                              th:text="${employee.department}">IT</span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/employees/view/{id}(id=${employee.id})}"
+                           class="view-btn">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(recentEmployees)}">
+                    <td colspan="5" class="empty">
+                        No employee records found.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

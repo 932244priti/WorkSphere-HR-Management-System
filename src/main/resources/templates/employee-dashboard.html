@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | WorkSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #17243a;
+            color: white;
+            position: fixed;
+            inset: 0 auto 0 0;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 35px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #3978f6;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .brand h2 { font-size: 17px; }
+        .brand p {
+            font-size: 11px;
+            color: #9aa9bd;
+            margin-top: 4px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #8494aa;
+            letter-spacing: 1.5px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #b8c4d5;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #2d4160;
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #5590ff;
+        }
+
+        .nav-link i { width: 19px; }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout button {
+            width: 100%;
+            padding: 13px;
+            background: #293b57;
+            border: none;
+            border-radius: 9px;
+            color: #ffb8b8;
+            cursor: pointer;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            color: #17243a;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8994a5;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            border: 1px solid #edf0f5;
+            padding: 9px 14px;
+            border-radius: 12px;
+        }
+
+        .user-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #eaf1ff;
+            color: #3978f6;
+            display: grid;
+            place-items: center;
+        }
+
+        .user-card strong { font-size: 12px; }
+        .user-card small {
+            display: block;
+            color: #8994a5;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .welcome {
+            background: linear-gradient(110deg, #244c91, #3978f6);
+            color: white;
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e0eaff;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .welcome i {
+            font-size: 65px;
+            opacity: .25;
+            margin-right: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #17243a;
+            margin-bottom: 17px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            padding: 23px;
+            box-shadow: 0 4px 15px rgba(30,50,80,.03);
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            margin-bottom: 17px;
+        }
+
+        .blue { background: #eaf1ff; color: #3978f6; }
+        .green { background: #e6f8ef; color: #20a66b; }
+        .orange { background: #fff2e5; color: #ed963c; }
+        .purple { background: #f1eaff; color: #8a5be8; }
+
+        .card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #17243a;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #8994a5;
+            line-height: 1.6;
+        }
+
+        .info {
+            margin-top: 25px;
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            padding: 23px;
+        }
+
+        .info h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            color: #8994a5;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .brand { padding: 0 4px 30px; }
+            .brand h2, .brand p, .menu-title, .nav-link span {
+                display: none;
+            }
+            .nav-link { justify-content: center; padding: 14px 8px; }
+            .logout { left: 8px; right: 8px; }
+            .logout button { text-align: center; font-size: 0; }
+            .logout button i { font-size: 16px; }
+            .main { margin-left: 70px; padding: 20px 14px; }
+            .cards { grid-template-columns: 1fr; }
+            .welcome i { display: none; }
+            .user-card div:last-child { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+            <h2>WorkSphere</h2>
+            <p>Employee Portal</p>
+        </div>
+    </div>
+
+    <p class="menu-title">EMPLOYEE MENU</p>
+
+    <a href="/my/dashboard" class="nav-link active">
+        <i class="fa-solid fa-house"></i>
+        <span>My Dashboard</span>
+    </a>
+
+    <a href="/my/profile" class="nav-link">
+        <i class="fa-solid fa-user"></i>
+        <span>My Profile</span>
+    </a>
+
+    <a href="/my/attendance" class="nav-link">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>My Attendance</span>
+    </a>
+
+    <a href="/my/leaves" class="nav-link">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>My Leaves</span>
+    </a>
+
+    <a href="/my/payroll" class="nav-link">
+        <i class="fa-solid fa-wallet"></i>
+        <span>My Payroll</span>
+    </a>
+
+    <div class="logout">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                &nbsp; Logout
+            </button>
+        </form>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>My Dashboard</h1>
+            <p>Welcome to your personal employee workspace.</p>
+        </div>
+
+        <div class="user-card">
+            <div class="user-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+                <strong th:text="${username}">Employee</strong>
+                <small>Employee Account</small>
+            </div>
+        </div>
+    </div>
+
+    <section class="welcome">
+        <div>
+            <h2>Welcome, <span th:text="${username}">Employee</span>! 👋</h2>
+            <p>
+                Manage your personal information, attendance,
+                leave requests and payroll details from one place.
+            </p>
+        </div>
+
+        <i class="fa-solid fa-user-tie"></i>
+    </section>
+
+    <h2 class="section-title">My Workspace</h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-icon blue">
+                <i class="fa-solid fa-id-card"></i>
+            </div>
+            <h3>My Profile</h3>
+            <p>View your personal and employment information.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon green">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h3>My Attendance</h3>
+            <p>Check your attendance and working records.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon orange">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h3>Leave Management</h3>
+            <p>Apply for leave and check your leave status.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon purple">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h3>My Payroll</h3>
+            <p>View your salary and payment information.</p>
+        </div>
+
+    </section>
+
+    <section class="info">
+        <h3><i class="fa-solid fa-circle-info"></i> Employee Portal</h3>
+        <p>
+            This is your personal workspace. Your employee
+            information and HR services will be available here.
+        </p>
+    </section>
+
+</main>
+
+</body>
+</html>

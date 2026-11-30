@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | WorkSphere</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fa;
+            color: #263247;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #243b64;
+        }
+
+        .subtitle {
+            color: #7b8495;
+            margin-bottom: 30px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .field {
+            padding: 16px;
+            background: #f7f9fc;
+            border-radius: 9px;
+        }
+
+        .field label {
+            display: block;
+            color: #7b8495;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .field p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #315efb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .warning {
+            background: #fff4e5;
+            color: #925d00;
+            padding: 18px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>My Profile</h1>
+        <p class="subtitle">View your personal and employment information.</p>
+
+        <div th:if="${employee != null}" class="profile-grid">
+
+            <div class="field">
+                <label>Employee ID</label>
+                <p th:text="${employee.id}"></p>
+            </div>
+
+            <div class="field">
+                <label>Full Name</label>
+                <p th:text="${employee.name}"></p>
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <p th:text="${employee.email}"></p>
+            </div>
+
+            <div class="field">
+                <label>Mobile Number</label>
+                <p th:text="${employee.mobileNumber}"></p>
+            </div>
+
+            <div class="field">
+                <label>Department</label>
+                <p th:text="${employee.department}"></p>
+            </div>
+
+            <div class="field">
+                <label>Salary</label>
+                <p th:text="${employee.salary}"></p>
+            </div>
+
+            <div class="field">
+                <label>Joining Date</label>
+                <p th:text="${employee.joiningDate}"></p>
+            </div>
+
+            <div class="field">
+                <label>Address</label>
+                <p th:text="${employee.address}"></p>
+            </div>
+
+        </div>
+
+        <div th:if="${employee == null}" class="warning">
+            Employee profile not found. Please contact HR to link your account
+            with your employee record.
+        </div>
+
+        <a href="/my/dashboard" class="back-btn">Back to Dashboard</a>
+
+    </div>
+</div>
+
+</body>
+</html>

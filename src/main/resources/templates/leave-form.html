@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply Leave | WorkSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #17243a;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0 0 40px 12px;
+        }
+
+        .brand span {
+            color: #65a7ff;
+        }
+
+        .menu-title {
+            color: #8290a5;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #bdc8d8;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .sidebar a i {
+            width: 25px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #293c58;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            background: #e3edff;
+            color: #2867c7;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+        }
+
+        .page-heading p {
+            color: #8994a6;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e8edf4;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 950px;
+            box-shadow: 0 3px 12px rgba(20,40,80,.03);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #43516a;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: white;
+            color: #263247;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2868d7;
+            box-shadow: 0 0 0 3px rgba(40,104,215,.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #8994a6;
+            margin-top: 7px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #2868d7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e55b5;
+        }
+
+        .btn-secondary {
+            background: #edf1f7;
+            color: #526078;
+        }
+
+        .required {
+            color: #e34f4f;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: span 1;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">Work<span>Sphere.</span></div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <a href="/">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="/employees">
+        <i class="fa-solid fa-users"></i> Employees
+    </a>
+
+    <a href="/employees/new">
+        <i class="fa-solid fa-user-plus"></i> Add Employee
+    </a>
+
+    <div class="menu-title">Human Resources</div>
+
+    <a href="/departments">
+        <i class="fa-solid fa-building"></i> Departments
+    </a>
+
+    <a href="/attendance">
+        <i class="fa-solid fa-calendar-check"></i> Attendance
+    </a>
+
+    <a href="/leaves" class="active">
+        <i class="fa-solid fa-calendar-minus"></i> Leave Management
+    </a>
+
+    <a href="/payroll">
+        <i class="fa-solid fa-money-bill-wave"></i> Payroll
+    </a>
+
+    <div class="menu-title">Other</div>
+
+    <a href="/reports">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a href="/settings">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h2>Leave Management</h2>
+
+        <div class="profile">
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            HR Administrator
+        </div>
+
+    </div>
+
+
+    <div class="page-heading">
+
+        <h1>Apply for Leave</h1>
+
+        <p>Create and submit an employee leave request.</p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <div class="section-title">
+            <i class="fa-solid fa-calendar-plus"></i>
+            Leave Application Details
+        </div>
+
+
+        <form th:action="@{/leaves/save}" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+
+                    <label>
+                        Select Employee <span class="required">*</span>
+                    </label>
+
+                    <select name="employeeId" required>
+
+                        <option value="">-- Select Employee --</option>
+
+                        <option th:each="emp : ${employees}"
+                                th:value="${emp.id}"
+                                th:text="${emp.name + ' (' + emp.department + ')'}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Leave Type <span class="required">*</span>
+                    </label>
+
+                    <select name="leaveType" required>
+
+                        <option value="">-- Select Leave Type --</option>
+
+                        <option value="Casual Leave">Casual Leave</option>
+
+                        <option value="Sick Leave">Sick Leave</option>
+
+                        <option value="Earned Leave">Earned Leave</option>
+
+                        <option value="Maternity Leave">Maternity Leave</option>
+
+                        <option value="Emergency Leave">Emergency Leave</option>
+
+                        <option value="Unpaid Leave">Unpaid Leave</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Applied Date
+                    </label>
+
+                    <input type="date"
+                           th:value="${today}"
+                           readonly>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Start Date <span class="required">*</span>
+                    </label>
+
+                    <input type="date"
+                           name="startDate"
+                           id="startDate"
+                           th:min="${today}"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        End Date <span class="required">*</span>
+                    </label>
+
+                    <input type="date"
+                           name="endDate"
+                           id="endDate"
+                           th:min="${today}"
+                           required>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Reason for Leave <span class="required">*</span>
+                    </label>
+
+                    <textarea name="reason"
+                              placeholder="Enter reason for leave..."
+                              maxlength="1000"
+                              required></textarea>
+
+                    <span class="hint">
+                        Maximum 1000 characters.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a href="/leaves" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Submit Application
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script>
+    const startDate = document.getElementById("startDate");
+    const endDate = document.getElementById("endDate");
+
+    startDate.addEventListener("change", function () {
+        endDate.min = this.value;
+
+        if (endDate.value && endDate.value < this.value) {
+            endDate.value = "";
+        }
+    });
+</script>
+
+</body>
+</html>

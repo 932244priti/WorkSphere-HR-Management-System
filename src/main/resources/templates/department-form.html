@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Form | WorkSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #17243a;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0 0 40px 12px;
+        }
+
+        .brand span {
+            color: #65a7ff;
+        }
+
+        .menu-title {
+            color: #8290a5;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #bdc8d8;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .sidebar a i {
+            width: 25px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #293c58;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            background: #e3edff;
+            color: #2867c7;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+        }
+
+        .heading p {
+            color: #8994a6;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 850px;
+            padding: 32px;
+            border: 1px solid #e8edf4;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(20,40,80,.03);
+        }
+
+        .form-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #8994a6;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 23px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #39475d;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce2eb;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #263247;
+            background: #fff;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2868d7;
+            box-shadow: 0 0 0 3px rgba(40,104,215,.08);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #8994a6;
+            font-size: 11px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 23px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #2868d7;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e55b5;
+        }
+
+        .btn-secondary {
+            background: #edf0f5;
+            color: #526078;
+        }
+
+        .btn-secondary:hover {
+            background: #e1e6ee;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">Work<span>Sphere.</span></div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <a href="/">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="/employees">
+        <i class="fa-solid fa-users"></i> Employees
+    </a>
+
+    <a href="/employees/new">
+        <i class="fa-solid fa-user-plus"></i> Add Employee
+    </a>
+
+    <div class="menu-title">Human Resources</div>
+
+    <a href="/departments" class="active">
+        <i class="fa-solid fa-building"></i> Departments
+    </a>
+
+    <a href="/attendance">
+        <i class="fa-solid fa-calendar-check"></i> Attendance
+    </a>
+
+    <a href="/leaves">
+        <i class="fa-solid fa-calendar-minus"></i> Leave Management
+    </a>
+
+    <a href="/payroll">
+        <i class="fa-solid fa-money-bill-wave"></i> Payroll
+    </a>
+
+    <div class="menu-title">Other</div>
+
+    <a href="/reports">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a href="/settings">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h2>Department Management</h2>
+
+        <div class="profile">
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            HR Administrator
+        </div>
+    </div>
+
+    <div class="heading">
+        <h1 th:text="${department.id == null ? 'Add New Department' : 'Edit Department'}">
+            Add New Department
+        </h1>
+
+        <p>Create and manage your organization departments.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-title">Department Information</div>
+
+        <div class="form-subtitle">
+            Enter the department details below.
+        </div>
+
+        <form th:action="@{/departments/save}"
+              th:object="${department}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Department Name *</label>
+
+                    <input type="text"
+                           th:field="*{name}"
+                           placeholder="Example: Information Technology"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department Head</label>
+
+                    <input type="text"
+                           th:field="*{head}"
+                           placeholder="Enter department head name">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Department Description</label>
+
+                    <textarea th:field="*{description}"
+                              placeholder="Write a short description about this department..."></textarea>
+
+                    <span class="hint">
+                        Briefly explain the department's responsibilities.
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="/departments" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Department
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

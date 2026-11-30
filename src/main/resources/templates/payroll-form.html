@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Generate Payroll | WorkSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #17243a;
+            color: white;
+            padding: 28px 18px;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0 0 40px 12px;
+        }
+
+        .brand span { color: #65a7ff; }
+
+        .menu-title {
+            color: #8290a5;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #bdc8d8;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .sidebar a i { width: 25px; }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #293c58;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 { font-size: 23px; }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            background: #e3edff;
+            color: #2867c7;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+
+        .page-heading h1 { font-size: 25px; }
+
+        .page-heading p {
+            color: #8994a6;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #e8edf4;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 950px;
+            box-shadow: 0 3px 12px rgba(20,40,80,.03);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full { grid-column: span 2; }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #43516a;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: white;
+            color: #263247;
+        }
+
+        input:focus, select:focus {
+            border-color: #2868d7;
+            box-shadow: 0 0 0 3px rgba(40,104,215,.08);
+        }
+
+        .required { color: #e34f4f; }
+
+        .salary-summary {
+            grid-column: span 2;
+            background: #f2f6ff;
+            border: 1px solid #dce8ff;
+            border-radius: 10px;
+            padding: 22px;
+            margin-top: 5px;
+        }
+
+        .salary-summary p {
+            color: #61728e;
+            font-size: 13px;
+        }
+
+        .salary-summary h2 {
+            color: #2868d7;
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: #2868d7;
+            color: white;
+        }
+
+        .btn-primary:hover { background: #1e55b5; }
+
+        .btn-secondary {
+            background: #edf1f7;
+            color: #526078;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar { width: 200px; }
+            .main { margin-left: 200px; padding: 22px; }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 18px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full, .salary-summary { grid-column: span 1; }
+            .form-card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">Work<span>Sphere.</span></div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <a href="/">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="/employees">
+        <i class="fa-solid fa-users"></i> Employees
+    </a>
+
+    <a href="/employees/new">
+        <i class="fa-solid fa-user-plus"></i> Add Employee
+    </a>
+
+    <div class="menu-title">Human Resources</div>
+
+    <a href="/departments">
+        <i class="fa-solid fa-building"></i> Departments
+    </a>
+
+    <a href="/attendance">
+        <i class="fa-solid fa-calendar-check"></i> Attendance
+    </a>
+
+    <a href="/leaves">
+        <i class="fa-solid fa-calendar-minus"></i> Leave Management
+    </a>
+
+    <a href="/payroll" class="active">
+        <i class="fa-solid fa-money-bill-wave"></i> Payroll
+    </a>
+
+    <div class="menu-title">Other</div>
+
+    <a href="/reports">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a href="/settings">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h2>Payroll Management</h2>
+
+        <div class="profile">
+            <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            HR Administrator
+        </div>
+
+    </div>
+
+
+    <div class="page-heading">
+
+        <h1>Generate Payroll</h1>
+
+        <p>Enter employee salary details and generate monthly payroll.</p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <div class="section-title">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            Salary Information
+        </div>
+
+
+        <form th:action="@{/payroll/save}" method="post"
+              onsubmit="return validateSalary()">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+
+                    <label>
+                        Select Employee <span class="required">*</span>
+                    </label>
+
+                    <select name="employeeId" required>
+
+                        <option value="">-- Select Employee --</option>
+
+                        <option th:each="emp : ${employees}"
+                                th:value="${emp.id}"
+                                th:text="${emp.name + ' (' + emp.department + ')'}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Payroll Month <span class="required">*</span>
+                    </label>
+
+                    <input type="month"
+                           name="month"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Payment Date</label>
+
+                    <input type="date"
+                           name="paymentDate"
+                           th:value="${today}">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Basic Salary (₹) <span class="required">*</span>
+                    </label>
+
+                    <input type="number"
+                           name="basicSalary"
+                           id="basicSalary"
+                           min="0"
+                           step="0.01"
+                           placeholder="Enter basic salary"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>HRA (₹)</label>
+
+                    <input type="number"
+                           name="hra"
+                           id="hra"
+                           min="0"
+                           step="0.01"
+                           value="0"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Allowances (₹)</label>
+
+                    <input type="number"
+                           name="allowances"
+                           id="allowances"
+                           min="0"
+                           step="0.01"
+                           value="0"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Deductions (₹)</label>
+
+                    <input type="number"
+                           name="deductions"
+                           id="deductions"
+                           min="0"
+                           step="0.01"
+                           value="0"
+                           required>
+                </div>
+
+
+                <div class="salary-summary">
+
+                    <p>
+                        <i class="fa-solid fa-calculator"></i>
+                        Estimated Net Salary
+                    </p>
+
+                    <h2 id="netSalary">₹ 0.00</h2>
+
+                    <p style="margin-top:10px;">
+                        Basic Salary + HRA + Allowances - Deductions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a href="/payroll" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-save"></i>
+                    Generate Payroll
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<script>
+
+    const basicSalary = document.getElementById("basicSalary");
+    const hra = document.getElementById("hra");
+    const allowances = document.getElementById("allowances");
+    const deductions = document.getElementById("deductions");
+    const netSalary = document.getElementById("netSalary");
+
+    function calculateSalary() {
+
+        const basic = Number(basicSalary.value) || 0;
+        const houseRent = Number(hra.value) || 0;
+        const allowance = Number(allowances.value) || 0;
+        const deduction = Number(deductions.value) || 0;
+
+        const total = basic + houseRent + allowance - deduction;
+
+        netSalary.textContent = "₹ " + total.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    [basicSalary, hra, allowances, deductions].forEach(input => {
+        input.addEventListener("input", calculateSalary);
+    });
+
+    function validateSalary() {
+
+        const basic = Number(basicSalary.value);
+        const houseRent = Number(hra.value);
+        const allowance = Number(allowances.value);
+        const deduction = Number(deductions.value);
+
+        if ([basic, houseRent, allowance, deduction].some(value => !Number.isFinite(value) || value < 0)) {
+            alert("Please enter valid non-negative salary amounts.");
+            return false;
+        }
+
+        if (deduction > basic + houseRent + allowance) {
+            alert("Deductions cannot exceed total earnings.");
+            return false;
+        }
+
+        return true;
+    }
+
+    calculateSalary();
+
+</script>
+
+</body>
+</html>
